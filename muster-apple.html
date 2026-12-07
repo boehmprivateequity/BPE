@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muster Immobilien | BPE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<style>
+/* Layout: one idea per band, large type, wide margins; the house in the stage is the only showpiece. */
+:root{
+  --paper:#ffffff; --silver:#f1f4f7; --ice:#e4eff9; --line:#d5dce3;
+  --ink:#17212b; --muted:#56626e; --blue:#2f6c9e; --blue-dark:#245680; --deep:#12344f; --on-deep:#c9dcec;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,Roboto,"Helvetica Neue",sans-serif;
+  --t-hero:clamp(2.5rem,6.4vw,5rem); --t-h2:clamp(1.9rem,4vw,3rem); --t-h3:1.5rem; --t-lead:clamp(1.15rem,1.7vw,1.4rem); --t-body:1.0625rem; --t-small:.875rem;
+  --gap:clamp(20px,2.4vw,32px); --band:clamp(72px,11vw,152px); --wide:1120px; --r-l:28px; --r-m:18px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.55 var(--font);-webkit-font-smoothing:antialiased;color-scheme:light}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.022em;text-wrap:balance;hyphens:auto}
+h3{letter-spacing:-.012em;line-height:1.2}
+p{text-wrap:pretty}
+[data-lines]{white-space:pre-line}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(zh) h1,html:lang(zh) h2{letter-spacing:0;line-height:1.25;word-break:auto-phrase}
+html:lang(ja) body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+html:lang(zh) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wide);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:20}
+.skip:focus{top:10px}
+
+/* header */
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(23,33,43,.09)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:var(--t-small);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.langs{display:flex}
+.langs button{min-width:44px;min-height:44px;border:0;background:none;font:inherit;font-size:var(--t-small);font-weight:600;color:var(--muted);cursor:pointer;position:relative;padding:0}
+.langs button[aria-pressed="true"]{color:var(--ink)}
+.langs button[aria-pressed="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:var(--blue)}
+
+/* opening */
+.open{padding-block:clamp(64px,10vw,128px) clamp(48px,7vw,88px);text-align:center}
+.open .kicker{font-size:var(--t-lead);font-weight:600;color:var(--blue);margin-bottom:14px}
+.open h1{font-size:var(--t-hero);max-width:22ch;margin:0 auto}
+html:lang(ja) .open h1,html:lang(zh) .open h1{max-width:20em;font-size:clamp(2rem,5vw,3.8rem)}
+.open .lead{font-size:var(--t-lead);line-height:1.5;color:var(--muted);max-width:58ch;margin:28px auto 0}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;transition:background-color .2s,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.go{display:inline-flex;align-items:center;min-height:48px;color:var(--blue);text-decoration:none;font-weight:600}
+.go::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-.25em 0 0 .55em}
+@media (hover:hover){.btn:hover{background:var(--blue-dark)}.go:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}.langs button:hover{color:var(--ink)}}
+
+/* process stage */
+.process h2,.work h2,.ways h2{font-size:var(--t-h2)}
+.process h2{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.stage{background:var(--ice);border-radius:var(--r-l);display:grid;gap:24px;padding:clamp(20px,4vw,48px)}
+.stage svg{width:100%;max-width:560px;height:auto;margin:0 auto}
+.js .stage{display:grid;place-items:center}
+.js .stage .pane{grid-area:1/1;width:100%;opacity:0;visibility:hidden;transform:translateY(10px) scale(.985);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.js .stage .pane.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:24px}
+.steps button{font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;background:none;border:0;border-top:3px solid var(--line);padding:16px 0 8px;min-height:44px;cursor:pointer;color:var(--muted);transition:color .2s,border-color .2s}
+.steps button b{display:block;font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;hyphens:auto}
+.steps button span{display:block;margin-top:4px;font-size:.9375rem;line-height:1.4}
+.steps button[aria-selected="true"]{color:var(--ink);border-color:var(--blue)}
+@media (hover:hover){.steps button:hover{color:var(--ink)}}
+
+/* three tasks */
+.tasks{padding-block:var(--band);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+.tasks h3{font-size:var(--t-h3);margin-bottom:10px}
+.tasks p{color:var(--muted)}
+
+/* photo + work list */
+.work{background:var(--silver);padding-block:var(--band)}
+.work .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.work img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 46%;border-radius:var(--r-l);outline:1px solid rgba(23,33,43,.08);outline-offset:-1px}
+.work figcaption{font-size:var(--t-small);color:var(--muted);margin-top:12px}
+.work ul{list-style:none;padding:0;margin-top:28px}
+.work li{padding:15px 0;border-top:1px solid var(--line);font-size:1.125rem;line-height:1.4}
+
+/* two ways */
+.ways{padding-block:var(--band)}
+.ways .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.way{border-radius:var(--r-l);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;background:var(--silver)}
+.way .tag{font-weight:600;color:var(--blue);margin-bottom:10px}
+.way h2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:16px}
+.way p{color:var(--muted);font-size:1.125rem}
+.way .yield{margin-top:auto;padding-top:36px}
+.way .yield b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.way .yield p{font-size:var(--t-body)}
+.way.dark{background:var(--deep);color:#fff}
+.way.dark .tag,.way.dark p{color:var(--on-deep)}
+.way.dark .yield b{color:#fff}
+
+/* region */
+.region{padding-bottom:var(--band)}
+.region .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.six{font-size:clamp(7rem,17vw,13rem);font-weight:600;line-height:.8;letter-spacing:-.05em;color:var(--blue)}
+.six small{display:block;font-size:1.125rem;font-weight:600;line-height:1.35;letter-spacing:0;color:var(--ink);margin-top:24px;max-width:11em}
+.region p{font-size:var(--t-lead);line-height:1.5;color:var(--muted);max-width:56ch}
+
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr 1fr;gap:12px 20px}
+  .tasks,.work .wrap,.ways .pair,.region .wrap{grid-template-columns:minmax(0,1fr)}
+  .work figure{order:2}
+  .back{display:none}.langs{margin-left:auto}
+}
+@media (max-width:340px){.langs button{min-width:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="x.skip">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="BPE">BPE</a>
+  <a class="back" href="index.html#realestate" data-i18n="x.back">Current version</a>
+  <div class="langs" role="group" data-i18n-aria="x.lang" aria-label="Language">
+    <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="pt" lang="pt" aria-label="Português">PT</button>
+    <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+    <button type="button" data-lang="zh" lang="zh" aria-label="中文">CN</button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="open"><div class="wrap">
+    <p class="kicker" data-i18n="nav.re">Real Estate</p>
+    <h1 data-lines data-i18n="re.claim">Acquire property. Develop value. Secure income.</h1>
+    <p class="lead" data-i18n="re.p1">Real estate is a core pillar of BPE. We invest in residential property in Portugal – particularly in the Alentejo region – focusing on assets whose market value can be increased through modernisation, renovation or a change of use.</p>
+    <div class="acts">
+      <a class="btn" href="index.html#contact" data-i18n="x.cta">Contact BPE</a>
+      <a class="go" href="#process" data-i18n="x.how">See the four steps</a>
+    </div>
+  </div></section>
+
+  <section class="process" id="process"><div class="wrap">
+    <h2 data-i18n="rp.title">From Ruin to Smart Home</h2>
+    <div class="stage">
+      <div class="pane on" id="pane1" role="tabpanel" aria-labelledby="tab1"><svg viewBox="0 0 260 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="190" width="232" height="6" rx="3" fill="#BBD7F2" />
+<polygon points="40,190 40,96 66,72 82,86 96,74 112,94 118,190" fill="#DCE9F6" stroke="#0F3D66" stroke-width="3" />
+<polygon points="132,190 132,112 148,98 160,118 174,100 194,126 208,116 208,190" fill="#DCE9F6" stroke="#0F3D66" stroke-width="3" />
+<polygon points="78,56 176,98 172,106 74,64" fill="#8DB8E3" stroke="#0F3D66" stroke-width="3" />
+<rect x="56" y="118" width="32" height="32" fill="#0F3D66" fill-opacity="0.12" stroke="#0F3D66" stroke-width="3" />
+<polyline points="56,150 70,132 80,140 88,124" stroke="#0F3D66" stroke-width="2.5" />
+<rect x="150" y="140" width="34" height="50" fill="#0F3D66" fill-opacity="0.12" stroke="#0F3D66" stroke-width="3" />
+<polyline points="104,108 96,124 104,138 97,154" stroke="#2F7DD1" stroke-width="2.5" />
+<polyline points="180,130 188,144 182,156" stroke="#2F7DD1" stroke-width="2.5" />
+<polygon points="212,190 222,176 236,180 240,190" fill="#BBD7F2" stroke="#0F3D66" stroke-width="2.5" />
+<polygon points="22,190 28,180 38,184 38,190" fill="#BBD7F2" stroke="#0F3D66" stroke-width="2.5" />
+<rect x="120" y="180" width="10" height="10" fill="#BBD7F2" stroke="#0F3D66" stroke-width="2" />
+<path d="M226 176 C 224 164, 230 156, 232 150 M230 166 C 236 160, 242 160, 244 156" stroke="#2F7DD1" stroke-width="2.5" />
+</svg></div>
+      <div class="pane" id="pane2" role="tabpanel" aria-labelledby="tab2"><svg viewBox="0 0 260 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="26" y="34" width="196" height="150" rx="10" fill="#2F7DD1" />
+<g stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1">
+<path d="M26 64 H222 M26 94 H222 M26 124 H222 M26 154 H222 M56 34 V184 M86 34 V184 M116 34 V184 M146 34 V184 M176 34 V184 M206 34 V184" />
+</g>
+<g stroke="#FFFFFF" stroke-width="3">
+<polyline points="62,112 112,70 162,112" />
+<rect x="72" y="112" width="80" height="52" />
+<rect x="84" y="124" width="20" height="18" />
+<rect x="118" y="132" width="22" height="32" />
+<path d="M178 112 V164" stroke-dasharray="4 5" />
+<path d="M172 112 H184 M172 164 H184" />
+<path d="M72 176 H152" stroke-dasharray="4 5" />
+</g>
+<g transform="rotate(-38 196 150)">
+<rect x="150" y="142" width="96" height="16" rx="3" fill="#BBD7F2" stroke="#0F3D66" stroke-width="3" />
+<polygon points="246,142 262,150 246,158" fill="#DCE9F6" stroke="#0F3D66" stroke-width="3" />
+<rect x="140" y="142" width="12" height="16" rx="2" fill="#0F3D66" />
+</g>
+<rect x="18" y="190" width="150" height="16" rx="3" fill="#DCE9F6" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M34 190 V198 M50 190 V196 M66 190 V198 M82 190 V196 M98 190 V198 M114 190 V196 M130 190 V198 M146 190 V196" stroke="#0F3D66" stroke-width="2" />
+</svg></div>
+      <div class="pane" id="pane3" role="tabpanel" aria-labelledby="tab3"><svg viewBox="0 0 260 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="190" width="232" height="6" rx="3" fill="#BBD7F2" />
+<path d="M26 190 V22 H172" stroke="#0F3D66" stroke-width="3.5" />
+<path d="M26 40 L44 22" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M150 22 V48" stroke="#2F7DD1" stroke-width="2" />
+<path d="M144 48 H156 V54 C 156 60, 148 60, 148 56" stroke="#0F3D66" stroke-width="2.5" />
+<rect x="58" y="104" width="136" height="86" fill="#DCE9F6" stroke="#0F3D66" stroke-width="3" />
+<g stroke="#8DB8E3" stroke-width="1.5">
+<path d="M58 121 H194 M58 138 H194 M58 155 H194 M58 172 H194" />
+<path d="M80 104 V121 M110 104 V121 M140 104 V121 M170 104 V121 M95 121 V138 M125 121 V138 M155 121 V138 M185 121 V138 M80 138 V155 M170 138 V155 M95 155 V172 M185 155 V172 M80 172 V190 M170 172 V190" />
+</g>
+<rect x="74" y="126" width="34" height="34" fill="#FFFFFF" stroke="#0F3D66" stroke-width="3" />
+<rect x="140" y="140" width="32" height="50" fill="#FFFFFF" stroke="#0F3D66" stroke-width="3" />
+<polyline points="50,104 126,60 202,104" stroke="#0F3D66" stroke-width="3" />
+<path d="M126 60 V104 M88 82 L106 104 M164 82 L146 104 M50 104 H202" stroke="#2F7DD1" stroke-width="2.5" />
+<path d="M212 190 V88 M240 190 V88 M206 104 H246 M206 140 H246 M206 172 H246 M212 140 L240 104 M212 172 L240 140" stroke="#2F7DD1" stroke-width="2.5" />
+</svg></div>
+      <div class="pane" id="pane4" role="tabpanel" aria-labelledby="tab4"><svg viewBox="0 0 260 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="190" width="232" height="6" rx="3" fill="#BBD7F2" />
+<path d="M150 34 C 158 26, 170 26, 178 34 M156 42 C 160 38, 168 38, 172 42" stroke="#2F7DD1" stroke-width="3" />
+<circle cx="164" cy="49" r="3.5" fill="#2F7DD1" />
+<polygon points="114,66 138,52 168,52 144,66" fill="#2F7DD1" stroke="#0F3D66" stroke-width="2.5" />
+<polygon points="152,66 176,52 206,52 182,66" fill="#2F7DD1" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M126 59 H156 M164 59 H194" stroke="#BBD7F2" stroke-width="1.5" />
+<rect x="34" y="104" width="96" height="86" fill="#FFFFFF" stroke="#0F3D66" stroke-width="3" />
+<rect x="108" y="70" width="114" height="120" fill="#FFFFFF" stroke="#0F3D66" stroke-width="3" />
+<path d="M28 104 H134 M102 70 H228" stroke="#0F3D66" stroke-width="4" />
+<rect x="46" y="118" width="54" height="40" fill="#8DB8E3" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M73 118 V158" stroke="#0F3D66" stroke-width="2" />
+<rect x="122" y="84" width="86" height="44" fill="#8DB8E3" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M151 84 V128 M180 84 V128" stroke="#0F3D66" stroke-width="2" />
+<rect x="122" y="140" width="50" height="50" fill="#8DB8E3" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M147 140 V190" stroke="#0F3D66" stroke-width="2" />
+<rect x="186" y="146" width="20" height="26" rx="4" fill="#DCE9F6" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M198 152 L192 160 H200 L194 168" stroke="#2F7DD1" stroke-width="2.5" />
+<rect x="236" y="150" width="12" height="40" rx="3" fill="#2F7DD1" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M236 166 C 228 168, 228 180, 222 188" stroke="#0F3D66" stroke-width="2.5" />
+<circle cx="22" cy="152" r="16" fill="#BBD7F2" stroke="#0F3D66" stroke-width="2.5" />
+<path d="M22 168 V190" stroke="#0F3D66" stroke-width="3" />
+<g transform="translate(46 166)">
+<rect x="0" y="0" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#2F7DD1" stroke-width="2" />
+<path d="M5 8 H9 L11 4 L13 12 L15 8 H17" stroke="#2F7DD1" stroke-width="1.8" />
+</g>
+</svg></div>
+    </div>
+    <div class="steps" role="tablist" data-i18n-aria="rp.aria" aria-label="Our approach in four steps: ruin, planning, shell construction, turnkey">
+      <button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="true"><b data-i18n="rp.t1">Ruin</b><span data-i18n="rp.s1">Property with potential</span></button>
+      <button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false" tabindex="-1"><b data-i18n="rp.t2">Planning</b><span data-i18n="rp.s2">with architects</span></button>
+      <button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="false" tabindex="-1"><b data-i18n="rp.t3">Shell construction</b><span data-i18n="rp.s3">by the building contractor</span></button>
+      <button type="button" role="tab" id="tab4" aria-controls="pane4" aria-selected="false" tabindex="-1"><b data-i18n="rp.t4">Turnkey</b><span data-i18n="rp.s4">modern &amp; smart</span></button>
+    </div>
+  </div></section>
+
+  <section class="wrap tasks">
+    <div><h3 data-i18n="x.acq">Acquisition</h3><p data-i18n="re.acq">Identifying and acquiring undervalued properties, or properties requiring renovation or offering development potential.</p></div>
+    <div><h3 data-i18n="x.ren">Renovation &amp; modernisation</h3><p data-i18n="re.ren">Planning and executing comprehensive structural and technical renovation and modernisation works.</p></div>
+    <div><h3 data-i18n="x.am">Asset management</h3><p data-i18n="re.am">On completion, each property is assessed to determine the most economically sound strategy.</p></div>
+  </section>
+
+  <section class="work"><div class="wrap">
+    <figure>
+      <img src="images/renovation-vor-ort.jpg" width="900" height="1600" loading="lazy" data-i18n-alt="x.alt" alt="Two people discussing the work in front of a house due for renovation">
+      <figcaption data-i18n="re.photo">On site: coordinating the renovation</figcaption>
+    </figure>
+    <div>
+      <h2 data-i18n="x.workT">What we renew</h2>
+      <ul>
+        <li data-i18n="re.l1">Structural and technical refurbishment of existing buildings</li>
+        <li data-i18n="re.l2">Modernisation of kitchens, bathrooms and living areas</li>
+        <li data-i18n="re.l3">Improved energy efficiency</li>
+        <li data-i18n="re.l4">Renewal of building services</li>
+        <li data-i18n="re.l5">Modern air-conditioning and building technology</li>
+        <li data-i18n="re.l6">Optimised floor plans and living concepts</li>
+        <li data-i18n="re.l7">Higher property quality and lettability</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="ways"><div class="wrap pair">
+    <article class="way">
+      <p class="tag" data-i18n="re.sa">Strategy A</p>
+      <h2 data-lines data-i18n="x.sell">Buy. Renovate. Sell.</h2>
+      <p data-i18n="re.saT">Acquisition, modernisation and subsequent sale – realising the value uplift as investment return.</p>
+      <div class="yield"><b data-i18n="x.cap">Capital appreciation</b><p data-i18n="re.ca">Value growth through favourable acquisition, targeted modernisation and market development.</p></div>
+    </article>
+    <article class="way dark">
+      <p class="tag" data-i18n="re.sb">Strategy B</p>
+      <h2 data-lines data-i18n="x.hold">Buy. Renovate. Hold.</h2>
+      <p data-i18n="re.sbT">Long-term ownership of the modernised property – generating recurring rental income and further appreciation.</p>
+      <div class="yield"><b data-i18n="x.rent">Recurring rental income</b><p data-i18n="re.ri">Regular income from long-term letting of our own properties.</p></div>
+    </article>
+  </div></section>
+
+  <section class="region"><div class="wrap">
+    <div class="six">6<small data-i18n="x.units">residential units in one development project</small></div>
+    <p data-i18n="re.region">Regional focus: Montemor-o-Novo, Alentejo – residential investments, apartment refurbishment and letting, including a development project comprising six residential units. Projects are delivered with local architects, contractors, technical service providers and property experts; BPE is responsible for financial planning, project management and investment decisions.</p>
+  </div></section>
+</main>
+
+<script>
+const I18N={
+de:{"nav.re":"Immobilien","re.title":"Immobilieninvestments & Projektentwicklung","re.claim":"Immobilien erwerben. Werte entwickeln. Erträge sichern.","re.p1":"Immobilien bilden einen wesentlichen Schwerpunkt der BPE. Wir investieren in Wohnimmobilien in Portugal – insbesondere im Alentejo – mit Fokus auf Objekte, deren Marktwert durch Modernisierung, Sanierung oder veränderte Nutzung gesteigert werden kann.","re.acq":"Identifikation und Erwerb unterbewerteter, sanierungsbedürftiger oder entwicklungsfähiger Immobilien.","re.ren":"Planung und Durchführung umfassender baulicher und technischer Renovierungs- und Modernisierungsmaßnahmen.","re.am":"Nach Fertigstellung wird für jedes Objekt die wirtschaftlich sinnvollste Verwertungsstrategie festgelegt.","re.l1":"Bauliche und technische Sanierung bestehender Gebäude","re.l2":"Modernisierung von Küchen, Bädern und Wohnbereichen","re.l3":"Verbesserung der Energieeffizienz","re.l4":"Erneuerung der technischen Gebäudeausstattung","re.l5":"Moderne Klimatisierungs- und Haustechnik","re.l6":"Optimierte Grundrisse und Wohnkonzepte","re.l7":"Höhere Immobilienqualität und Vermietbarkeit","re.sa":"Strategie A","re.sb":"Strategie B","re.saT":"Ankauf, Modernisierung und anschließender Verkauf – die realisierte Wertsteigerung als Investitionsertrag.","re.sbT":"Langfristiges Halten der modernisierten Immobilie – für kontinuierliche Mieteinnahmen und weitere Wertsteigerung.","re.th1":"Ertragsquelle","re.th2":"Beschreibung","re.ca":"Wertsteigerung durch günstigen Einkauf, gezielte Modernisierung und Marktentwicklung.","re.ri":"Regelmäßige Einnahmen aus der langfristigen Vermietung eigener Immobilien.","re.region":"Regionaler Fokus: Montemor-o-Novo, Alentejo – Investments in Wohnimmobilien, Sanierung und Vermietung von Apartments, darunter ein Entwicklungsprojekt mit sechs Wohneinheiten. Die Umsetzung erfolgt mit lokalen Architekten, Bauunternehmen, technischen Dienstleistern und Immobilienexperten; BPE verantwortet wirtschaftliche Planung, Projektsteuerung und Investitionsentscheidungen.","re.photo":"Vor Ort: Abstimmung zur Sanierung","rp.title":"Von der Ruine zum Smart Home","rp.aria":"Unser Vorgehen in vier Schritten: Ruine, Planung, Rohbau, Schlüsselfertig","rp.t1":"Ruine","rp.s1":"Objekt mit Potenzial","rp.t2":"Planung","rp.s2":"mit Architekten","rp.t3":"Rohbau","rp.s3":"durch den Bauunternehmer","rp.t4":"Schlüsselfertig","rp.s4":"modern & smart"},
+pt:{"nav.re":"Imobiliário","re.title":"Investimento e Desenvolvimento Imobiliário","re.claim":"Adquirir imóveis. Desenvolver valor. Assegurar rendimentos.","re.p1":"O imobiliário é um pilar central da BPE. Investimos em imóveis residenciais em Portugal – em particular no Alentejo – com foco em ativos cujo valor de mercado pode ser aumentado através de modernização, reabilitação ou alteração de uso.","re.acq":"Identificação e aquisição de imóveis subavaliados, a necessitar de reabilitação ou com potencial de desenvolvimento.","re.ren":"Planeamento e execução de obras abrangentes de reabilitação e modernização estrutural e técnica.","re.am":"Após a conclusão, define-se para cada imóvel a estratégia de valorização economicamente mais adequada.","re.l1":"Reabilitação estrutural e técnica de edifícios existentes","re.l2":"Modernização de cozinhas, casas de banho e zonas de estar","re.l3":"Melhoria da eficiência energética","re.l4":"Renovação das instalações técnicas","re.l5":"Climatização e tecnologia doméstica modernas","re.l6":"Otimização de plantas e conceitos habitacionais","re.l7":"Maior qualidade e atratividade para arrendamento","re.sa":"Estratégia A","re.sb":"Estratégia B","re.saT":"Aquisição, modernização e posterior venda – realizando a valorização como retorno do investimento.","re.sbT":"Detenção a longo prazo do imóvel modernizado – gerando rendas recorrentes e valorização adicional.","re.th1":"Fonte de rendimento","re.th2":"Descrição","re.ca":"Valorização através de aquisição vantajosa, modernização direcionada e evolução do mercado.","re.ri":"Rendimentos regulares do arrendamento de longo prazo de imóveis próprios.","re.region":"Foco regional: Montemor-o-Novo, Alentejo – investimentos em imóveis residenciais, reabilitação e arrendamento de apartamentos, incluindo um projeto de desenvolvimento com seis frações habitacionais. Os projetos são executados com arquitetos, construtores, prestadores técnicos e especialistas imobiliários locais; a BPE assegura o planeamento económico, a gestão de projeto e as decisões de investimento.","re.photo":"No local: coordenação da reabilitação","rp.title":"Da ruína à casa inteligente","rp.aria":"A nossa abordagem em quatro etapas: ruína, projeto, obra em tosco, chave na mão","rp.t1":"Ruína","rp.s1":"Imóvel com potencial","rp.t2":"Projeto","rp.s2":"com arquitetos","rp.t3":"Obra em tosco","rp.s3":"pelo empreiteiro","rp.t4":"Chave na mão","rp.s4":"moderno & inteligente"},
+ja:{"nav.re":"不動産","re.title":"不動産投資・開発","re.claim":"不動産を取得し、価値を高め、収益を確保する。","re.p1":"不動産はBPEの中核事業です。ポルトガル、特にアレンテージョ地方の住宅不動産に投資し、近代化、改修、または用途変更によって市場価値を高められる物件に注力しています。","re.acq":"割安な物件、改修が必要な物件、または開発余地のある物件の発掘と取得。","re.ren":"建物構造および設備面での包括的な改修・近代化工事の計画と実施。","re.am":"工事完了後、物件ごとに経済的に最適な活用戦略を決定します。","re.l1":"既存建物の構造・設備の改修","re.l2":"キッチン、浴室、居住空間の近代化","re.l3":"エネルギー効率の向上","re.l4":"建築設備の更新","re.l5":"最新の空調・住宅設備の導入","re.l6":"間取りと住空間コンセプトの最適化","re.l7":"物件品質と賃貸適性の向上","re.sa":"戦略A","re.sb":"戦略B","re.saT":"取得、近代化、その後の売却 ― 実現した価値上昇を投資収益とします。","re.sbT":"近代化した物件を長期保有 ― 継続的な賃料収入とさらなる価値上昇を目指します。","re.th1":"収益源","re.th2":"内容","re.ca":"有利な取得、的確な近代化、市場の発展による資産価値の上昇。","re.ri":"自社保有物件の長期賃貸による定期的な収入。","re.region":"地域的重点：アレンテージョ地方モンテモール・オ・ノヴォ ― 住宅不動産への投資、アパートの改修と賃貸。6戸の住宅で構成される開発プロジェクトを含みます。プロジェクトは地元の建築家、建設会社、技術サービス事業者、不動産専門家と連携して実施し、BPEは事業計画、プロジェクト管理、投資判断を担います。","re.photo":"現場にて：改修工事の打ち合わせ","rp.title":"廃屋からスマートホームへ","rp.aria":"4つのステップによる私たちの取り組み：廃屋、設計、躯体工事、完成・引き渡し","rp.t1":"廃屋","rp.s1":"ポテンシャルのある物件","rp.t2":"設計","rp.s2":"建築家と共に","rp.t3":"躯体工事","rp.s3":"施工会社による","rp.t4":"完成・引き渡し","rp.s4":"モダン & スマート"},
+zh:{"nav.re":"房地产","re.title":"房地产投资与开发","re.claim":"收购物业，提升价值，确保收益。","re.p1":"房地产是 BPE 的核心业务。我们投资于葡萄牙的住宅物业，尤其是阿连特茹（Alentejo）地区，重点关注可通过现代化改造、翻新或变更用途来提升市场价值的物业。","re.acq":"发掘并收购被低估、需要翻新或具有开发潜力的物业。","re.ren":"规划并实施全面的建筑结构及技术设施翻新与现代化改造工程。","re.am":"工程完成后，针对每处物业确定经济上最合理的运营策略。","re.l1":"既有建筑的结构与技术翻新","re.l2":"厨房、浴室及起居空间的现代化改造","re.l3":"提升能源效率","re.l4":"更新建筑设备设施","re.l5":"现代化空调及楼宇技术","re.l6":"优化户型与居住理念","re.l7":"提升物业品质与出租吸引力","re.sa":"策略A","re.sb":"策略B","re.saT":"收购、现代化改造后出售——将实现的增值作为投资回报。","re.sbT":"长期持有改造后的物业——获取持续租金收入及进一步增值。","re.th1":"收益来源","re.th2":"说明","re.ca":"通过有利的收购价格、有针对性的现代化改造和市场发展实现资产增值。","re.ri":"来自自有物业长期出租的稳定收入。","re.region":"区域重点：阿连特茹地区蒙特莫尔-诺沃——住宅物业投资、公寓翻新与出租，其中包括一个由六套住宅单元组成的开发项目。项目与当地建筑师、建筑公司、技术服务商及房地产专家合作实施；BPE 负责经济规划、项目管理和投资决策。","re.photo":"现场：翻新工程沟通协调","rp.title":"从旧房到智能住宅","rp.aria":"我们的四步流程：旧房、规划设计、主体施工、交钥匙","rp.t1":"旧房","rp.s1":"具有潜力的物业","rp.t2":"规划设计","rp.s2":"与建筑师合作","rp.t3":"主体施工","rp.s3":"由建筑承包商完成","rp.t4":"交钥匙","rp.s4":"现代 & 智能"}
+};
+const X={
+de:{"x.skip":"Zum Inhalt springen","x.back":"Aktuelle Version","x.lang":"Sprache","x.cta":"BPE kontaktieren","x.how":"Die vier Schritte ansehen","x.acq":"Erwerb","x.ren":"Sanierung & Modernisierung","x.am":"Asset Management","x.alt":"Zwei Personen besprechen die Arbeiten vor einem sanierungsbedürftigen Haus","x.workT":"Was wir erneuern","x.sell":"Kaufen. Sanieren. Verkaufen.","x.hold":"Kaufen. Sanieren. Halten.","x.cap":"Wertsteigerung","x.rent":"Laufende Mieteinnahmen","x.units":"Wohneinheiten in einem Entwicklungsprojekt"},
+pt:{"x.skip":"Saltar para o conteúdo","x.back":"Versão atual","x.lang":"Idioma","x.cta":"Contactar a BPE","x.how":"Ver as quatro etapas","x.acq":"Aquisição","x.ren":"Reabilitação e modernização","x.am":"Gestão de ativos","x.alt":"Duas pessoas a discutir a obra em frente de uma casa por reabilitar","x.workT":"O que renovamos","x.sell":"Comprar. Reabilitar. Vender.","x.hold":"Comprar. Reabilitar. Manter.","x.cap":"Valorização do capital","x.rent":"Rendas recorrentes","x.units":"frações habitacionais num projeto de desenvolvimento"},
+ja:{"x.skip":"本文へ移動","x.back":"現在のページ","x.lang":"言語","x.cta":"BPEに問い合わせる","x.how":"4つのステップを見る","x.acq":"取得","x.ren":"改修・近代化","x.am":"アセットマネジメント","x.alt":"改修前の住宅の前で工事について話し合う二人","x.workT":"改修の内容","x.sell":"購入・改修・売却","x.hold":"購入・改修・保有","x.cap":"資産価値の上昇","x.rent":"継続的な賃料収入","x.units":"戸の住宅からなる開発プロジェクト"},
+zh:{"x.skip":"跳到正文","x.back":"当前版本","x.lang":"语言","x.cta":"联系 BPE","x.how":"查看四个步骤","x.acq":"收购","x.ren":"翻新与现代化改造","x.am":"资产管理","x.alt":"两人在待翻新的房屋前讨论工程","x.workT":"我们改造的内容","x.sell":"收购、翻新、出售","x.hold":"收购、翻新、持有","x.cap":"资本增值","x.rent":"持续租金收入","x.units":"套住宅单元的开发项目"}
+};
+const $$=s=>[...document.querySelectorAll(s)];
+const bind=[
+  [$$('[data-i18n]'),'i18n',n=>n.textContent,(n,v)=>n.textContent="lines" in n.dataset?v.replace(/\. /g,".\n"):v],
+  [$$('[data-i18n-aria]'),'i18nAria',n=>n.getAttribute('aria-label'),(n,v)=>n.setAttribute('aria-label',v)],
+  [$$('[data-i18n-alt]'),'i18nAlt',n=>n.alt,(n,v)=>n.alt=v]
+];
+const EN={}; bind.forEach(([ns,k,get])=>ns.forEach(n=>EN[n.dataset[k]]??=get(n)));
+const langBtns=$$('.langs button');
+function setLang(l){
+  const d={...EN,...I18N[l],...X[l]};
+  bind.forEach(([ns,k,,set])=>ns.forEach(n=>set(n,d[n.dataset[k]])));
+  document.documentElement.lang=l;
+  langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  try{localStorage.setItem('bpe-lang',l)}catch(e){}
+}
+langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let saved='en'; try{saved=localStorage.getItem('bpe-lang')||(navigator.language||'en').slice(0,2)}catch(e){}
+setLang(X[saved]?saved:'en');
+
+const tabs=$$('.steps [role=tab]'),panes=$$('.stage .pane');
+function pick(i,focus){
+  tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1});
+  panes.forEach((p,n)=>p.classList.toggle('on',n===i));
+  if(focus)tabs[i].focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>pick(i));
+  t.addEventListener('keydown',e=>{
+    const to={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];
+    if(to!==undefined){e.preventDefault();pick(to,true)}
+  });
+});
+</script>
+</body>
+</html>
