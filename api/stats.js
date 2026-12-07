@@ -61,7 +61,7 @@ module.exports = async (req, res) => {
     const refs = top(byRef, 'referrerHostname', 4, k => isOther(k) || k === '' || OWN_HOSTS.includes(k));
     // Visits without a referring site (or from our own pages) count as "direct".
     const direct = byRef.filter(r => !r.referrerHostname || OWN_HOSTS.includes(String(r.referrerHostname))).reduce((s, r) => s + count(r), 0);
-    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', views > 0 ? 'public, s-maxage=600, stale-while-revalidate=3600' : 'public, s-maxage=60');
     return res.end(JSON.stringify({
       ok: true,
       since: SINCE.slice(0, 10),
