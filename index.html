@@ -1638,6 +1638,7 @@ const bind=[
 const EN={}; bind.forEach(([ns,k,get])=>ns.forEach(n=>EN[n.dataset[k]]??=get(n)));
 EN['x.mailDone']='Your e-mail program should open now. If it does not, write to ';
 EN['x.stTitle']="{v} page views from {c} countries";
+EN['x.stTitle1']="{v} page views from one country";
 EN['x.stDirect']="Direct";
 EN['x.stOther']="Other";
 const langBtns=$$('.langs button');
@@ -1703,7 +1704,7 @@ function renderStats(){
   if(!stats)return;
   const l=document.documentElement.lang, loc=l==='zh'?'zh-CN':l, nf=new Intl.NumberFormat(loc), other=texts['x.stOther'];
   let dn=null; try{dn=new Intl.DisplayNames([loc],{type:'region'})}catch(e){}
-  document.getElementById('statsT').textContent=texts['x.stTitle'].replace('{v}',nf.format(stats.views)).replace('{c}',nf.format(stats.countryCount));
+  document.getElementById('statsT').textContent=(stats.countryCount===1&&texts['x.stTitle1']||texts['x.stTitle']).replace('{v}',nf.format(stats.views)).replace('{c}',nf.format(stats.countryCount));
   const order=rows=>rows.filter(r=>r[0]!=='*').sort((a,b)=>b[1]-a[1]).concat(rows.filter(r=>r[0]==='*')).map(([k,v])=>[k==='*'?other:k,v]);
   const fill=(id,rows)=>{
     const max=Math.max(1,...rows.map(r=>r[1]));
